@@ -1,0 +1,1407 @@
+.pageContent {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 56px;
+  color: #25242c;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  color: #1c1b20;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 27px;
+  letter-spacing: -0.025em;
+}
+
+.pageHeader p {
+  margin: 2px 0 0;
+  color: #666570;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.manageButton {
+  display: inline-flex;
+  min-height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #e0dee5;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #26252d;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.manageButton:hover {
+  background: #f7f6f8;
+}
+
+.bookingTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: -2px 0 21px;
+  padding: 3px;
+  border: 1px solid #dedce3;
+  border-radius: 10px;
+  background: #f7f6f8;
+}
+
+.bookingTab {
+  min-width: 69px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #4f4d58;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.bookingTab:hover:not(.activeBookingTab) {
+  background: #efedf1;
+}
+
+.activeBookingTab {
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(250px, 1fr);
+  align-items: start;
+  gap: 19px;
+}
+
+.bookingColumn,
+.rightRail {
+  min-width: 0;
+}
+
+.callSectionHeader,
+.upcomingHeading {
+  display: flex;
+  min-height: 23px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.callSectionHeader {
+  margin-bottom: 8px;
+}
+
+.headingWithCount {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.headingWithCount h2 {
+  margin: 0;
+  color: #66646e;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.countBadge {
+  display: inline-grid;
+  min-width: 18px;
+  height: 17px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f1f0f3;
+  color: #34323b;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 17px;
+}
+
+.expiryNote {
+  overflow: hidden;
+  color: #92909b;
+  font-size: 9px;
+  line-height: 13px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.requestList {
+  display: grid;
+  gap: 9px;
+}
+
+.requestCard {
+  min-width: 0;
+  padding: 15px 16px 11px;
+  border: 1px solid #e5e3e9;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.selectedRequestCard {
+  border: 2px solid #19181e;
+  padding: 14px 15px 10px;
+}
+
+.requestMain {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.personAvatar {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2f3f7;
+  color: #494753;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.requestIdentity {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.requestNameLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.requestNameLine > strong {
+  color: #26252c;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+}
+
+.requestType {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #383741;
+  font-size: 9px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.requestSubline {
+  overflow: hidden;
+  color: #777580;
+  font-size: 10px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.requestPriceBlock {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: end;
+  gap: 4px;
+}
+
+.requestPriceBlock > strong {
+  color: #26252c;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 15px;
+}
+
+.waitingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff4e7;
+  color: #c86d16;
+  font-size: 8px;
+  line-height: 11px;
+  white-space: nowrap;
+}
+
+.requestDate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 11px;
+  color: #34323e;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.requestDate svg {
+  color: #777580;
+}
+
+.conflictNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 0;
+  color: #5c5964;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.conflictNote svg {
+  flex: 0 0 auto;
+  color: #777580;
+}
+
+.requestMessage {
+  margin: 8px 0 0;
+  color: #56545f;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.requestFooter {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.viewDetailsButton,
+.pastCallsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #34323d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.viewDetailsButton:hover,
+.pastCallsButton:hover {
+  color: #7650b2;
+}
+
+.responseActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.declineButton,
+.acceptButton,
+.detailsButton,
+.joinButton {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border: 1px solid #e1dfe6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #26252d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.declineButton:hover,
+.detailsButton:hover {
+  background: #f8f7f9;
+}
+
+.acceptButton,
+.joinButton {
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.acceptButton:hover,
+.joinButton:hover:not(:disabled) {
+  background: #35333b;
+}
+
+.emptyRequests,
+.emptyUpcoming {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px dashed #dedce3;
+  border-radius: 10px;
+  color: #777580;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.emptyRequests svg {
+  flex: 0 0 auto;
+  color: #21a05a;
+}
+
+.recentResponses {
+  display: grid;
+  gap: 1px;
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #f8f7f9;
+}
+
+.responseStatusRow {
+  display: flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #55535e;
+  font-size: 10px;
+}
+
+.confirmedBadge,
+.declinedBadge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  color: #16944b;
+  font-size: 9px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.declinedBadge {
+  color: #777580;
+}
+
+.upcomingHeading {
+  margin: 18px 0 7px;
+}
+
+.pastCallsButton {
+  color: #55535e;
+  font-size: 10px;
+}
+
+.upcomingList {
+  overflow: visible;
+  border: 1px solid #e5e3e9;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.upcomingRow {
+  position: relative;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 13px;
+}
+
+.upcomingRow + .upcomingRow {
+  border-top: 1px solid #e9e7ec;
+}
+
+.bookingDate {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 9px;
+  background: #f3f4f7;
+  color: #464550;
+}
+
+.nearestDate {
+  background: #19181e;
+  color: #ffffff;
+}
+
+.bookingDate span {
+  font-size: 7px;
+  font-weight: 650;
+  line-height: 10px;
+  letter-spacing: 0.025em;
+}
+
+.bookingDate strong {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 16px;
+}
+
+.upcomingDetails {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.upcomingNameLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.upcomingNameLine > strong {
+  overflow: hidden;
+  color: #26252c;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcomingNameLine .personAvatar {
+  width: 18px;
+  height: 18px;
+  font-size: 8px;
+}
+
+.callSummary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  color: #686671;
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.callSummary svg {
+  flex: 0 0 auto;
+}
+
+.callSummary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcomingActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.startsSoonBadge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #e9f8ef;
+  color: #14924a;
+  font-size: 9px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.joinButton {
+  min-height: 27px;
+  padding-inline: 10px;
+}
+
+.liveBadge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff0f0;
+  color: #dc4148;
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.liveJoinButton,
+.liveJoinButton:hover:not(:disabled) {
+  border-color: #dc4148;
+  background: #dc4148;
+  color: #ffffff;
+}
+
+.joinButton:disabled,
+.nextCallJoin:disabled {
+  border-color: #e8e6eb;
+  background: #efedf1;
+  color: #9997a0;
+  cursor: not-allowed;
+}
+
+.detailsButton {
+  min-height: 27px;
+  padding-inline: 10px;
+}
+
+.moreButton {
+  display: grid;
+  width: 26px;
+  height: 27px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #686671;
+  cursor: pointer;
+}
+
+.moreButton:hover {
+  background: #f4f3f6;
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.bookingMenu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 132px;
+  padding: 4px;
+  border: 1px solid #e5e3e9;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(24 23 29 / 12%);
+}
+
+.bookingMenu button {
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b3434;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  text-align: left;
+}
+
+.bookingMenu button:hover {
+  background: #fff2f2;
+}
+
+.expandedDetails {
+  margin: 4px 0 0;
+  color: #777580;
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.pastSection {
+  margin-top: 13px;
+}
+
+.pastSection h3 {
+  margin: 0 0 6px;
+  color: #66646e;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.rightRail {
+  display: grid;
+  gap: 12px;
+}
+
+.nextCallCard {
+  padding: 15px 15px 13px;
+  border-radius: 12px;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.nextCallTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.nextCallTopline span:first-child {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #302e36;
+  color: #d6d4db;
+  font-size: 9px;
+  line-height: 11px;
+}
+
+.nextCallTopline span:last-child {
+  color: #d3d1d7;
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.nextCallIdentity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.nextCallAvatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #302e36;
+  color: #f5f4f7;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nextCallIdentity h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 15px;
+}
+
+.nextCallIdentity p {
+  margin: 2px 0 0;
+  color: #c0bec7;
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.nextCallJoin {
+  display: flex;
+  width: 100%;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1a20;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.nextCallJoin:hover:not(:disabled) {
+  background: #f0eef3;
+}
+
+.nextCallLive,
+.nextCallLive:hover:not(:disabled) {
+  border-color: #dc4148;
+  background: #dc4148;
+  color: #ffffff;
+}
+
+.nextCallHint {
+  margin: 10px 0 0;
+  color: #9e9ca6;
+  font-size: 9px;
+  line-height: 14px;
+}
+
+.agentUpdate {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid #e5e3e9;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.agentUpdate > svg {
+  color: #595663;
+}
+
+.agentUpdate p {
+  margin: 0;
+  color: #292832;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.agentUpdate button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #292832;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  max-width: min(420px, calc(100vw - 32px));
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #258e5c;
+  box-shadow: 0 10px 26px rgb(28 27 32 / 16%);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.toast > button {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.toast > button:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.requestPanelOverlay {
+  background: rgb(35 35 42 / 24%);
+}
+
+.requestPanel[data-slot="dialog-content"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  display: flex;
+  width: min(500px, 100vw);
+  height: 100svh;
+  max-width: none;
+  max-height: 100svh;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+  transform: none;
+  border: 0;
+  border-radius: 16px 0 0 16px;
+  background: #ffffff;
+  box-shadow: -14px 0 38px rgb(26 25 30 / 12%);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: 20px;
+}
+
+.panelAvatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3f4f8;
+  color: #45434f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.panelIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.panelIdentity h2 {
+  overflow: hidden;
+  margin: 1px 0 3px;
+  color: #292832;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 23px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panelIdentity > p {
+  margin: 0;
+  color: #696772;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.panelBadges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.panelTag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f3f2f5;
+  color: #44424e;
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.panelDeadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff4e7;
+  color: #c86d16;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.panelCloseButton {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #696772;
+  cursor: pointer;
+}
+
+.panelCloseButton:hover {
+  background: #f2f1f4;
+}
+
+.panelDivider {
+  height: 1px;
+  flex: 0 0 auto;
+  margin: 20px 0;
+  background: #e5e3e9;
+}
+
+.panelDetails {
+  display: grid;
+  gap: 15px;
+}
+
+.panelDetailRow {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.panelDetailIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f3f4f7;
+  color: #55535f;
+}
+
+.panelDetailCopy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  padding-top: 1px;
+}
+
+.panelDetailCopy > span {
+  color: #777580;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.panelDetailCopy > strong {
+  color: #292832;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.panelDetailCopy > small {
+  color: #888691;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.panelMessage {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f4f5f8;
+}
+
+.panelMessage > strong {
+  color: #696772;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.panelMessage > p {
+  margin: 7px 0 0;
+  color: #42404b;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.panelFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e5e3e9;
+}
+
+.panelDeclineButton,
+.panelAcceptButton {
+  min-width: 89px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #ef4444;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #e5393f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panelDeclineButton:hover {
+  background: #fff5f5;
+}
+
+.panelAcceptButton {
+  min-width: 84px;
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.panelAcceptButton:hover {
+  background: #35333b;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.callOverlay {
+  background: rgb(24 23 29 / 44%);
+  backdrop-filter: blur(3px);
+}
+
+.callDialog[data-slot="dialog-content"] {
+  display: flex;
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 27px 25px 22px;
+  border: 1px solid #e5e3e9;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 55px rgb(17 16 21 / 20%);
+}
+
+.closeDialogButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #777580;
+  cursor: pointer;
+}
+
+.closeDialogButton:hover {
+  background: #f3f2f5;
+}
+
+.callDialogHeader {
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 0;
+  text-align: center;
+}
+
+.callDialogIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #f1efff;
+  color: #592eff;
+}
+
+.callDialogLive {
+  background: #fff0f0;
+  color: #dc4148;
+}
+
+.callDialogTitle {
+  color: #292832;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 25px;
+  letter-spacing: -0.02em;
+}
+
+.callDialogDescription {
+  max-width: 330px;
+  color: #6c6a75;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.lobbyBooking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 21px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f5f4f6;
+}
+
+.lobbyBooking .personAvatar {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.lobbyBooking > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.lobbyBooking > div strong {
+  color: #28272f;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.lobbyBooking > div span {
+  color: #777580;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.lobbyCountdown {
+  color: #55535e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.lobbyReadyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  color: #168b4b;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.lobbyReadyNote svg {
+  flex: 0 0 auto;
+}
+
+.callDialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.cancelLobbyButton,
+.enterLobbyButton {
+  min-height: 40px;
+  border: 1px solid #e1dfe6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #2b2a32;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cancelLobbyButton:hover {
+  background: #f8f7f9;
+}
+
+.enterLobbyButton {
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.enterLobbyButton:hover {
+  background: #35333b;
+}
+
+.enterLiveButton,
+.enterLiveButton:hover {
+  border-color: #dc4148;
+  background: #dc4148;
+  color: #ffffff;
+}
+
+.manageButton:focus-visible,
+.bookingTab:focus-visible,
+.viewDetailsButton:focus-visible,
+.panelCloseButton:focus-visible,
+.panelDeclineButton:focus-visible,
+.panelAcceptButton:focus-visible,
+.pastCallsButton:focus-visible,
+.declineButton:focus-visible,
+.acceptButton:focus-visible,
+.detailsButton:focus-visible,
+.joinButton:focus-visible,
+.moreButton:focus-visible,
+.bookingMenu button:focus-visible,
+.agentUpdate button:focus-visible,
+.nextCallJoin:focus-visible,
+.toast button:focus-visible,
+.closeDialogButton:focus-visible,
+.cancelLobbyButton:focus-visible,
+.enterLobbyButton:focus-visible {
+  outline: 2px solid #6f52ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 0.9fr);
+    gap: 14px;
+  }
+
+  .expiryNote {
+    max-width: 250px;
+  }
+
+  .startsSoonBadge {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rightRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expiryNote {
+    max-width: none;
+  }
+
+  .startsSoonBadge {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageHeader {
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  .callSectionHeader {
+    align-items: flex-start;
+  }
+
+  .expiryNote {
+    max-width: 150px;
+    white-space: normal;
+  }
+
+  .requestCard {
+    padding-inline: 11px;
+  }
+
+  .requestNameLine {
+    gap: 3px 7px;
+  }
+
+  .requestPriceBlock {
+    margin-left: auto;
+  }
+
+  .requestPriceBlock > strong {
+    font-size: 11px;
+  }
+
+  .requestFooter {
+    align-items: center;
+  }
+
+  .upcomingRow {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+
+  .bookingDate {
+    width: 39px;
+    height: 42px;
+  }
+
+  .upcomingActions {
+    gap: 4px;
+  }
+
+  .startsSoonBadge {
+    display: none;
+  }
+
+  .responseActions {
+    gap: 5px;
+  }
+
+  .declineButton,
+  .acceptButton {
+    padding-inline: 9px;
+  }
+
+  .rightRail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .callDialog[data-slot="dialog-content"] {
+    padding: 25px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manageButton,
+  .declineButton,
+  .acceptButton,
+  .detailsButton,
+  .joinButton {
+    transition: none;
+  }
+}

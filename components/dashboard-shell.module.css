@@ -223,11 +223,11 @@
   padding: 42px 40px 40px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .sidebar {
-    flex-basis: 228px;
-    width: 228px;
-    padding-inline: 16px;
+    flex-basis: 208px;
+    width: 208px;
+    padding-inline: 14px;
   }
 
   .main {

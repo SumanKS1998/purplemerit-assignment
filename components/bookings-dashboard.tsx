@@ -1,0 +1,942 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import {
+  ArrowDownRight,
+  CalendarDays,
+  Check,
+  ChevronRight,
+  CircleCheck,
+  CreditCard,
+  Clock3,
+  Ellipsis,
+  Mic,
+  Sparkles,
+  Video,
+  X,
+} from "lucide-react"
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import styles from "./bookings-dashboard.module.css"
+
+type BookingRequest = {
+  id: string
+  name: string
+  initials: string
+  handle: string
+  note: string
+  category: "Brands" | "Fans"
+  since: string
+  message: string
+  otherRequestCount: number
+  paymentStatus: string
+  paymentDetails: string
+  date: string
+  dayLabel: string
+  dayNumber: string
+  time: string
+  type: "Video" | "Voice"
+  duration: string
+  price: string
+  responseIn: string
+}
+
+type UpcomingBooking = {
+  id: string
+  name: string
+  initials: string
+  dayLabel: string
+  dayNumber: string
+  time: string
+  type: "Video" | "Voice"
+  duration: string
+  price: string
+  status: "Confirmed" | "Completed"
+  startsSoon?: boolean
+}
+
+const initialRequests: BookingRequest[] = [
+  {
+    id: "priya-sharma",
+    name: "Priya Sharma",
+    initials: "P",
+    handle: "@priya.wellness",
+    note: "First-time booking",
+    category: "Fans",
+    since: "Fan since Aug 2026",
+    message:
+      "Excited to chat about my wellness routine — first time booking! I’d love tips on building a morning habit.",
+    otherRequestCount: 1,
+    paymentStatus: "₹1,500 paid",
+    paymentDetails:
+      "Held safely until you accept. Refunded to Priya automatically if you decline.",
+    date: "Thu, Oct 8 · 4:00–4:30 PM",
+    dayLabel: "THU",
+    dayNumber: "8",
+    time: "4:00–4:30 PM",
+    type: "Video",
+    duration: "30 min",
+    price: "₹1,500",
+    responseIn: "Respond in 22h",
+  },
+  {
+    id: "rohan-mehta",
+    name: "Rohan Mehta",
+    initials: "R",
+    handle: "@rohan.lifts",
+    note: "Booked 2 calls before",
+    category: "Fans",
+    since: "Fan since Jul 2026",
+    message: "Quick fitness Q&A, following up on your last reel.",
+    otherRequestCount: 0,
+    paymentStatus: "₹800 paid",
+    paymentDetails:
+      "Held safely until you accept. Refunded to Rohan automatically if you decline.",
+    date: "Fri, Oct 9 · 11:00–11:15 AM",
+    dayLabel: "FRI",
+    dayNumber: "9",
+    time: "11:00–11:15 AM",
+    type: "Voice",
+    duration: "15 min",
+    price: "₹800",
+    responseIn: "Respond in 40h",
+  },
+  {
+    id: "zomato-brand",
+    name: "Zomato",
+    initials: "Z",
+    handle: "Zomato · Brand request",
+    note: "Campaign discussion",
+    category: "Brands",
+    since: "Brand partner request",
+    message: "We’d love to discuss an upcoming campaign with you.",
+    otherRequestCount: 0,
+    paymentStatus: "₹15,000 requested",
+    paymentDetails: "The brand will be charged after you accept the booking.",
+    date: "Mon, Oct 12 · 2:00–2:30 PM",
+    dayLabel: "MON",
+    dayNumber: "12",
+    time: "2:00–2:30 PM",
+    type: "Video",
+    duration: "30 min",
+    price: "₹15,000",
+    responseIn: "Respond in 38h",
+  },
+]
+
+const initialUpcoming: UpcomingBooking[] = [
+  {
+    id: "kabir-singh",
+    name: "Kabir Singh",
+    initials: "K",
+    dayLabel: "TODAY",
+    dayNumber: "5",
+    time: "4:00–4:30 PM",
+    type: "Video",
+    duration: "30 min",
+    price: "₹1,500",
+    status: "Confirmed",
+    startsSoon: true,
+  },
+  {
+    id: "ananya-rao",
+    name: "Ananya Rao",
+    initials: "A",
+    dayLabel: "WED",
+    dayNumber: "7",
+    time: "6:00–6:15 PM",
+    type: "Voice",
+    duration: "15 min",
+    price: "₹800",
+    status: "Confirmed",
+  },
+  {
+    id: "meera-iyer",
+    name: "Meera Iyer",
+    initials: "M",
+    dayLabel: "SAT",
+    dayNumber: "10",
+    time: "12:00–12:30 PM",
+    type: "Video",
+    duration: "30 min",
+    price: "₹1,500",
+    status: "Confirmed",
+  },
+]
+
+const pastBookings: UpcomingBooking[] = [
+  {
+    id: "riya-kapoor",
+    name: "Riya Kapoor",
+    initials: "R",
+    dayLabel: "WED",
+    dayNumber: "1",
+    time: "3:00–3:30 PM",
+    type: "Video",
+    duration: "30 min",
+    price: "₹1,500",
+    status: "Completed",
+  },
+  {
+    id: "dev-malhotra",
+    name: "Dev Malhotra",
+    initials: "D",
+    dayLabel: "FRI",
+    dayNumber: "3",
+    time: "11:00–11:15 AM",
+    type: "Voice",
+    duration: "15 min",
+    price: "₹800",
+    status: "Completed",
+  },
+]
+
+function makeUpcomingBooking(request: BookingRequest): UpcomingBooking {
+  return {
+    id: request.id,
+    name: request.name,
+    initials: request.initials,
+    dayLabel: request.dayLabel,
+    dayNumber: request.dayNumber,
+    time: request.time,
+    type: request.type,
+    duration: request.duration,
+    price: request.price,
+    status: "Confirmed",
+  }
+}
+
+function timeUntilCall(seconds: number) {
+  if (seconds <= 0) return "Starting now"
+
+  const totalMinutes = Math.ceil(seconds / 60)
+  if (totalMinutes < 60) return `in ${totalMinutes} min`
+
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  return minutes ? `in ${hours}h ${minutes} min` : `in ${hours}h`
+}
+
+function timeSinceCallStarted(seconds: number) {
+  if (seconds < 60) return "just now"
+  const minutes = Math.floor(seconds / 60)
+  return `${minutes} min ago`
+}
+
+export function BookingsDashboard() {
+  const [requests, setRequests] = useState(initialRequests)
+  const [upcoming, setUpcoming] = useState(initialUpcoming)
+  const [recentResponses, setRecentResponses] = useState<
+    {
+      id: string
+      name: string
+      status: "Confirmed" | "Declined"
+      category: "Brands" | "Fans"
+    }[]
+  >([])
+  const [activeBookingType, setActiveBookingType] = useState<"Brands" | "Fans">(
+    "Fans"
+  )
+  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
+    null
+  )
+  const [openBooking, setOpenBooking] = useState<string | null>(null)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const [showPastCalls, setShowPastCalls] = useState(false)
+  const [remainingSeconds, setRemainingSeconds] = useState(
+    2 * 60 * 60 + 15 * 60
+  )
+  const [sessionStartedSeconds, setSessionStartedSeconds] = useState(0)
+  const [callLobbyOpen, setCallLobbyOpen] = useState(false)
+  const [callReminderShown, setCallReminderShown] = useState(false)
+  const [lateReminderShown, setLateReminderShown] = useState(false)
+  const [inCallLobby, setInCallLobby] = useState(false)
+  const [notice, setNotice] = useState("")
+  const sessionIsLive = remainingSeconds === 0
+  const visibleRequests = requests.filter(
+    (request) => request.category === activeBookingType
+  )
+  const selectedRequest = requests.find(
+    (request) => request.id === selectedRequestId
+  )
+  const visibleRecentResponses = recentResponses.filter(
+    (response) => response.category === activeBookingType
+  )
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setRemainingSeconds((remaining) => Math.max(0, remaining - 1))
+    }, 1000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    if (remainingSeconds !== 0) return
+
+    const timer = window.setInterval(() => {
+      setSessionStartedSeconds((elapsed) => elapsed + 1)
+    }, 1000)
+
+    return () => window.clearInterval(timer)
+  }, [remainingSeconds])
+
+  useEffect(() => {
+    if (
+      remainingSeconds <= 10 * 60 &&
+      remainingSeconds > 0 &&
+      !callReminderShown
+    ) {
+      setCallReminderShown(true)
+      setCallLobbyOpen(true)
+    }
+  }, [callReminderShown, remainingSeconds])
+
+  useEffect(() => {
+    if (
+      sessionIsLive &&
+      sessionStartedSeconds >= 2 * 60 &&
+      !inCallLobby &&
+      !lateReminderShown
+    ) {
+      setLateReminderShown(true)
+      setCallLobbyOpen(true)
+    }
+  }, [inCallLobby, lateReminderShown, sessionIsLive, sessionStartedSeconds])
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(""), 3000)
+    return () => window.clearTimeout(timer)
+  }, [notice])
+
+  function respondToRequest(
+    request: BookingRequest,
+    response: "Confirmed" | "Declined"
+  ) {
+    setRequests((current) => current.filter((item) => item.id !== request.id))
+    setRecentResponses((current) => [
+      {
+        id: request.id,
+        name: request.name,
+        status: response,
+        category: request.category,
+      },
+      ...current,
+    ])
+
+    if (response === "Confirmed") {
+      setUpcoming((current) => [makeUpcomingBooking(request), ...current])
+      setNotice(`${request.name}’s booking is confirmed.`)
+    } else {
+      setNotice(`${request.name}’s request was declined.`)
+    }
+  }
+
+  function openCallLobby() {
+    if (remainingSeconds > 10 * 60) return
+    setCallLobbyOpen(true)
+  }
+
+  function cancelBooking(booking: UpcomingBooking) {
+    setUpcoming((current) => current.filter((item) => item.id !== booking.id))
+    setOpenMenu(null)
+    setNotice(`${booking.name}’s booking was removed.`)
+  }
+
+  function renderUpcomingBooking(booking: UpcomingBooking) {
+    const isExpanded = openBooking === booking.id
+    const isMenuOpen = openMenu === booking.id
+    const KindIcon = booking.type === "Video" ? Video : Mic
+
+    return (
+      <article className={styles.upcomingRow} key={booking.id}>
+        <div
+          className={`${styles.bookingDate} ${booking.startsSoon ? styles.nearestDate : ""}`}
+        >
+          <span>{booking.dayLabel}</span>
+          <strong>{booking.dayNumber}</strong>
+        </div>
+        <div className={styles.upcomingDetails}>
+          <div className={styles.upcomingNameLine}>
+            <span className={styles.personAvatar}>{booking.initials}</span>
+            <strong>{booking.name}</strong>
+            {!booking.startsSoon && (
+              <span className={styles.confirmedBadge}>
+                <CircleCheck size={11} aria-hidden="true" />
+                {booking.status}
+              </span>
+            )}
+          </div>
+          <div className={styles.callSummary}>
+            <KindIcon size={11} aria-hidden="true" />
+            <span>
+              {booking.time} · {booking.type} · {booking.duration} ·{" "}
+              {booking.price}
+            </span>
+          </div>
+          {isExpanded && (
+            <p className={styles.expandedDetails}>
+              {booking.status === "Completed"
+                ? "This call is complete. Your booking history is saved here."
+                : `Booking confirmed for ${booking.dayLabel.toLowerCase()} ${booking.dayNumber}.`}
+            </p>
+          )}
+        </div>
+        <div className={styles.upcomingActions}>
+          {booking.startsSoon ? (
+            <>
+              {sessionIsLive ? (
+                <span className={styles.liveBadge}>
+                  <span className={styles.liveDot} />
+                  Live
+                </span>
+              ) : (
+                <span className={styles.startsSoonBadge}>
+                  <Clock3 size={11} aria-hidden="true" />
+                  Starts {timeUntilCall(remainingSeconds)}
+                </span>
+              )}
+              <button
+                className={`${styles.joinButton} ${sessionIsLive ? styles.liveJoinButton : ""}`}
+                disabled={remainingSeconds > 10 * 60}
+                onClick={openCallLobby}
+                type="button"
+              >
+                <Video size={12} aria-hidden="true" />
+                {sessionIsLive
+                  ? inCallLobby
+                    ? "Rejoin"
+                    : "Join now"
+                  : inCallLobby
+                    ? "In lobby"
+                    : "Join"}
+              </button>
+            </>
+          ) : (
+            <button
+              className={styles.detailsButton}
+              onClick={() => setOpenBooking(isExpanded ? null : booking.id)}
+              type="button"
+            >
+              {isExpanded ? "Hide details" : "Details"}
+            </button>
+          )}
+          {booking.status !== "Completed" && (
+            <div className={styles.menuWrap}>
+              <button
+                aria-label={`More options for ${booking.name}’s booking`}
+                aria-expanded={isMenuOpen}
+                className={styles.moreButton}
+                onClick={() => setOpenMenu(isMenuOpen ? null : booking.id)}
+                type="button"
+              >
+                <Ellipsis size={16} aria-hidden="true" />
+              </button>
+              {isMenuOpen && (
+                <div className={styles.bookingMenu}>
+                  <button onClick={() => cancelBooking(booking)} type="button">
+                    Cancel booking
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    )
+  }
+
+  return (
+    <div className={styles.pageContent}>
+      <header className={styles.pageHeader}>
+        <div>
+          <h1>Bookings</h1>
+          <p>
+            Manage 1:1 call requests from fans and brands, and your upcoming
+            calls.
+          </p>
+        </div>
+        <Link
+          className={styles.manageButton}
+          href="/dashboard/bookings/availability"
+        >
+          <CalendarDays size={14} aria-hidden="true" />
+          Manage availability &amp; Pricing
+        </Link>
+      </header>
+
+      <div
+        className={styles.bookingTabs}
+        role="group"
+        aria-label="Booking type"
+      >
+        {(["Brands", "Fans"] as const).map((category) => (
+          <button
+            aria-pressed={activeBookingType === category}
+            className={`${styles.bookingTab} ${activeBookingType === category ? styles.activeBookingTab : ""}`}
+            key={category}
+            onClick={() => setActiveBookingType(category)}
+            type="button"
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.dashboardGrid}>
+        <section className={styles.bookingColumn} aria-label="Your bookings">
+          <div className={styles.callSectionHeader}>
+            <div className={styles.headingWithCount}>
+              <h2>Needs your response</h2>
+              <span className={styles.countBadge}>
+                {visibleRequests.length}
+              </span>
+            </div>
+            <span className={styles.expiryNote}>
+              Unanswered requests expire after 48h, or 2h before the call
+            </span>
+          </div>
+
+          {visibleRequests.length > 0 ? (
+            <div className={styles.requestList}>
+              {visibleRequests.map((request) => {
+                const KindIcon = request.type === "Video" ? Video : Mic
+
+                return (
+                  <article
+                    className={`${styles.requestCard} ${selectedRequestId === request.id ? styles.selectedRequestCard : ""}`}
+                    key={request.id}
+                  >
+                    <div className={styles.requestMain}>
+                      <span className={styles.personAvatar}>
+                        {request.initials}
+                      </span>
+                      <div className={styles.requestIdentity}>
+                        <div className={styles.requestNameLine}>
+                          <strong>{request.name}</strong>
+                          <span className={styles.requestType}>
+                            <KindIcon size={11} aria-hidden="true" />
+                            {request.type} · {request.duration}
+                          </span>
+                        </div>
+                        <span className={styles.requestSubline}>
+                          {request.handle} · {request.note}
+                        </span>
+                      </div>
+                      <div className={styles.requestPriceBlock}>
+                        <strong>{request.price}</strong>
+                        <span className={styles.waitingBadge}>
+                          <Clock3 size={10} aria-hidden="true" />
+                          {request.responseIn}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className={styles.requestDate}>
+                      <CalendarDays size={12} aria-hidden="true" />
+                      {request.date}
+                    </div>
+
+                    {request.otherRequestCount > 0 && (
+                      <p className={styles.conflictNote}>
+                        <Clock3 size={11} aria-hidden="true" />
+                        {request.otherRequestCount} other request for this time
+                        — the first one you accept gets the slot
+                      </p>
+                    )}
+                    <p className={styles.requestMessage}>“{request.message}”</p>
+
+                    <div className={styles.requestFooter}>
+                      <button
+                        className={styles.viewDetailsButton}
+                        onClick={() => setSelectedRequestId(request.id)}
+                        type="button"
+                      >
+                        View details
+                        <ChevronRight size={13} aria-hidden="true" />
+                      </button>
+                      <div className={styles.responseActions}>
+                        <button
+                          className={styles.declineButton}
+                          onClick={() => respondToRequest(request, "Declined")}
+                          type="button"
+                        >
+                          Decline
+                        </button>
+                        <button
+                          className={styles.acceptButton}
+                          onClick={() => respondToRequest(request, "Confirmed")}
+                          type="button"
+                        >
+                          Accept
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          ) : (
+            <div className={styles.emptyRequests}>
+              <CircleCheck size={17} aria-hidden="true" />
+              <span>
+                You’re all caught up. New booking requests will show here.
+              </span>
+            </div>
+          )}
+
+          {visibleRecentResponses.length > 0 && (
+            <section
+              className={styles.recentResponses}
+              aria-label="Recent responses"
+            >
+              {visibleRecentResponses.map((response) => (
+                <div className={styles.responseStatusRow} key={response.id}>
+                  <span>{response.name}</span>
+                  <span
+                    className={
+                      response.status === "Confirmed"
+                        ? styles.confirmedBadge
+                        : styles.declinedBadge
+                    }
+                  >
+                    {response.status === "Confirmed" && (
+                      <CircleCheck size={11} aria-hidden="true" />
+                    )}
+                    {response.status}
+                  </span>
+                </div>
+              ))}
+            </section>
+          )}
+
+          <div className={styles.upcomingHeading}>
+            <div className={styles.headingWithCount}>
+              <h2>Upcoming</h2>
+              <span className={styles.countBadge}>{upcoming.length}</span>
+            </div>
+            <button
+              aria-expanded={showPastCalls}
+              className={styles.pastCallsButton}
+              onClick={() => setShowPastCalls((visible) => !visible)}
+              type="button"
+            >
+              {showPastCalls ? "Hide past calls" : "Past calls"}
+              {showPastCalls ? (
+                <ArrowDownRight size={13} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={13} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          <div className={styles.upcomingList}>
+            {upcoming.length > 0 ? (
+              upcoming.map(renderUpcomingBooking)
+            ) : (
+              <div className={styles.emptyUpcoming}>No upcoming calls.</div>
+            )}
+          </div>
+
+          {showPastCalls && (
+            <section className={styles.pastSection} aria-label="Past calls">
+              <h3>Past calls</h3>
+              <div className={styles.upcomingList}>
+                {pastBookings.map(renderUpcomingBooking)}
+              </div>
+            </section>
+          )}
+        </section>
+
+        <aside className={styles.rightRail} aria-label="Next call and updates">
+          <section
+            className={styles.nextCallCard}
+            aria-labelledby="next-call-title"
+          >
+            <div className={styles.nextCallTopline}>
+              <span>{sessionIsLive ? "Live now" : "Next call"}</span>
+              <span>
+                {sessionIsLive
+                  ? `Started ${timeSinceCallStarted(sessionStartedSeconds)}`
+                  : timeUntilCall(remainingSeconds)}
+              </span>
+            </div>
+            <div className={styles.nextCallIdentity}>
+              <span className={styles.nextCallAvatar}>K</span>
+              <div>
+                <h2 id="next-call-title">Kabir Singh</h2>
+                <p>Today · 4:00 PM · Video · 30 min</p>
+              </div>
+            </div>
+            <button
+              className={`${styles.nextCallJoin} ${sessionIsLive ? styles.nextCallLive : ""}`}
+              disabled={remainingSeconds > 10 * 60}
+              onClick={openCallLobby}
+              type="button"
+            >
+              <Video size={13} aria-hidden="true" />
+              {sessionIsLive
+                ? inCallLobby
+                  ? "Rejoin call"
+                  : "Join now"
+                : inCallLobby
+                  ? "Open call lobby"
+                  : "Join call"}
+            </button>
+            <p className={styles.nextCallHint}>
+              {sessionIsLive
+                ? "Kabir is waiting for you."
+                : "Check your camera and mic in the lobby before Kabir joins."}
+            </p>
+          </section>
+
+          <section className={styles.agentUpdate}>
+            <Sparkles size={15} aria-hidden="true" />
+            <p>Your AI agent spoke with 2 brands — Zomato and Lenskart</p>
+            <button
+              onClick={() =>
+                setNotice("Your brand call summaries are up to date.")
+              }
+              type="button"
+            >
+              View all <ChevronRight size={13} aria-hidden="true" />
+            </button>
+          </section>
+        </aside>
+      </div>
+
+      {notice && (
+        <div className={styles.toast} role="status">
+          <Check size={14} aria-hidden="true" />
+          {notice}
+          <button
+            aria-label="Dismiss notification"
+            onClick={() => setNotice("")}
+            type="button"
+          >
+            <X size={13} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      <Dialog
+        open={Boolean(selectedRequest)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedRequestId(null)
+        }}
+      >
+        <DialogContent
+          className={styles.requestPanel}
+          overlayClassName={styles.requestPanelOverlay}
+          showCloseButton={false}
+        >
+          {selectedRequest && (
+            <>
+              <DialogTitle className={styles.visuallyHidden}>
+                {selectedRequest.name} booking details
+              </DialogTitle>
+              <DialogDescription className={styles.visuallyHidden}>
+                Details for the {selectedRequest.type.toLowerCase()} call
+                request.
+              </DialogDescription>
+
+              <header className={styles.panelHeader}>
+                <span className={styles.panelAvatar}>
+                  {selectedRequest.initials}
+                </span>
+                <div className={styles.panelIdentity}>
+                  <h2>{selectedRequest.name}</h2>
+                  <p>
+                    {selectedRequest.handle} · {selectedRequest.since}
+                  </p>
+                  <div className={styles.panelBadges}>
+                    <span className={styles.panelTag}>
+                      {selectedRequest.note}
+                    </span>
+                    <span className={styles.panelDeadline}>
+                      <Clock3 size={10} aria-hidden="true" />
+                      {selectedRequest.responseIn}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  aria-label="Close booking details"
+                  className={styles.panelCloseButton}
+                  onClick={() => setSelectedRequestId(null)}
+                  type="button"
+                >
+                  <X size={17} aria-hidden="true" />
+                </button>
+              </header>
+
+              <div className={styles.panelDivider} />
+
+              <div className={styles.panelDetails}>
+                <article className={styles.panelDetailRow}>
+                  <span className={styles.panelDetailIcon}>
+                    {selectedRequest.type === "Video" ? (
+                      <Video size={15} aria-hidden="true" />
+                    ) : (
+                      <Mic size={15} aria-hidden="true" />
+                    )}
+                  </span>
+                  <div className={styles.panelDetailCopy}>
+                    <span>Call</span>
+                    <strong>
+                      {selectedRequest.type} call · {selectedRequest.duration}
+                    </strong>
+                  </div>
+                </article>
+
+                <article className={styles.panelDetailRow}>
+                  <span className={styles.panelDetailIcon}>
+                    <CalendarDays size={15} aria-hidden="true" />
+                  </span>
+                  <div className={styles.panelDetailCopy}>
+                    <span>When</span>
+                    <strong>{selectedRequest.date} IST</strong>
+                    {selectedRequest.otherRequestCount > 0 && (
+                      <small>
+                        {selectedRequest.otherRequestCount} other request for
+                        this time — the first one you accept gets the slot
+                      </small>
+                    )}
+                  </div>
+                </article>
+
+                <article className={styles.panelDetailRow}>
+                  <span className={styles.panelDetailIcon}>
+                    <CreditCard size={15} aria-hidden="true" />
+                  </span>
+                  <div className={styles.panelDetailCopy}>
+                    <span>Payment</span>
+                    <strong>{selectedRequest.paymentStatus}</strong>
+                    <small>{selectedRequest.paymentDetails}</small>
+                  </div>
+                </article>
+              </div>
+
+              <blockquote className={styles.panelMessage}>
+                <strong>Message from {selectedRequest.name}</strong>
+                <p>“{selectedRequest.message}”</p>
+              </blockquote>
+
+              <footer className={styles.panelFooter}>
+                <button
+                  className={styles.panelDeclineButton}
+                  onClick={() => {
+                    respondToRequest(selectedRequest, "Declined")
+                    setSelectedRequestId(null)
+                  }}
+                  type="button"
+                >
+                  Decline
+                </button>
+                <button
+                  className={styles.panelAcceptButton}
+                  onClick={() => {
+                    respondToRequest(selectedRequest, "Confirmed")
+                    setSelectedRequestId(null)
+                  }}
+                  type="button"
+                >
+                  Accept
+                </button>
+              </footer>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={callLobbyOpen} onOpenChange={setCallLobbyOpen}>
+        <DialogContent
+          className={styles.callDialog}
+          overlayClassName={styles.callOverlay}
+          showCloseButton={false}
+        >
+          <button
+            aria-label="Close call lobby"
+            className={styles.closeDialogButton}
+            onClick={() => setCallLobbyOpen(false)}
+            type="button"
+          >
+            <X size={17} aria-hidden="true" />
+          </button>
+          <DialogHeader className={styles.callDialogHeader}>
+            <span
+              className={`${styles.callDialogIcon} ${sessionIsLive ? styles.callDialogLive : ""}`}
+            >
+              <Video size={19} aria-hidden="true" />
+            </span>
+            <DialogTitle className={styles.callDialogTitle}>
+              {sessionIsLive ? "Your call is live" : "Your call is coming up"}
+            </DialogTitle>
+            <DialogDescription className={styles.callDialogDescription}>
+              {sessionIsLive
+                ? `Kabir has been waiting for you for ${timeSinceCallStarted(sessionStartedSeconds)}. Join now to start your call.`
+                : "The lobby is available 10 minutes before the session. Check your camera and mic before Kabir joins."}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className={styles.lobbyBooking}>
+            <span className={styles.personAvatar}>K</span>
+            <div>
+              <strong>Kabir Singh</strong>
+              <span>Today · 4:00 PM · Video · 30 min</span>
+            </div>
+            <span className={styles.lobbyCountdown}>
+              {sessionIsLive
+                ? `Started ${timeSinceCallStarted(sessionStartedSeconds)}`
+                : timeUntilCall(remainingSeconds)}
+            </span>
+          </div>
+
+          <div className={styles.lobbyReadyNote}>
+            <CircleCheck size={15} aria-hidden="true" />
+            {sessionIsLive
+              ? inCallLobby
+                ? "You’re connected to Kabir’s live session."
+                : "Kabir is waiting in the live session. Join now to connect."
+              : inCallLobby
+                ? "You’re in the call lobby. Your camera and microphone are ready to check."
+                : "You can join now and wait in the lobby until your call starts."}
+          </div>
+
+          <div className={styles.callDialogActions}>
+            <button
+              className={styles.cancelLobbyButton}
+              onClick={() => setCallLobbyOpen(false)}
+              type="button"
+            >
+              Not now
+            </button>
+            <button
+              className={`${styles.enterLobbyButton} ${sessionIsLive ? styles.enterLiveButton : ""}`}
+              onClick={() => {
+                setInCallLobby(true)
+                setCallLobbyOpen(false)
+              }}
+              type="button"
+            >
+              {sessionIsLive
+                ? inCallLobby
+                  ? "Return to call"
+                  : "Join now"
+                : inCallLobby
+                  ? "Return to lobby"
+                  : "Join call"}
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}
