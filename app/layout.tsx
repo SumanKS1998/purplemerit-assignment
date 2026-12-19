@@ -1,15 +1,57 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Geist, Inter } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist",
+  preload: false,
 })
+
+const figtree = localFont({
+  src: "./fonts/figtree-latin.woff2",
+  variable: "--font-figtree",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+})
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  variable: "--font-dm-sans",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+})
+const urbanist = localFont({
+  src: "./fonts/urbanist-latin.woff2",
+  variable: "--font-urbanist",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+})
+
+export const metadata: Metadata = {
+  applicationName: "Purple Merit",
+  title: {
+    default: "Purple Merit",
+    template: "%s | Purple Merit",
+  },
+  description: "Purple Merit landing page.",
+  openGraph: {
+    title: "Purple Merit",
+    description: "Purple Merit landing page.",
+    siteName: "Purple Merit",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Purple Merit",
+    description: "Purple Merit landing page.",
+  },
+}
 
 export default function RootLayout({
   children,
@@ -19,12 +61,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${inter.variable} ${geist.variable} ${figtree.variable} ${dmSans.variable} ${urbanist.variable}`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

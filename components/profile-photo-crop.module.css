@@ -1,0 +1,133 @@
+.cropMain {
+  padding: 28px 26px;
+  font-family: var(--font-geist), sans-serif;
+}
+
+.cropTitle {
+  margin: 0;
+  color: #353241;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+}
+
+.cropDescription {
+  max-width: 300px;
+  margin: 12px auto 0;
+  color: #5f5f69;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cropViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 2px solid #168bfa;
+  background: #17171b;
+}
+
+.zoomControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 20px;
+  margin-top: 12px;
+  color: #56545e;
+}
+
+.zoomControl input {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  appearance: none;
+  border-radius: 999px;
+  background: #e2e0e5;
+  cursor: pointer;
+}
+
+.zoomControl input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #d6d6d8;
+}
+
+.zoomControl input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #d6d6d8;
+}
+
+.cropError {
+  margin: 8px 0 0;
+  color: #c93036;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cropActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cancelButton,
+.saveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cancelButton {
+  background: transparent;
+  color: #5f5f69;
+  cursor: pointer;
+}
+
+.saveButton {
+  background: #18171c;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.saveButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cancelButton:focus-visible,
+.saveButton:focus-visible,
+.zoomControl input:focus-visible {
+  outline: 2px solid #777381;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .cropMain {
+    padding: 24px 18px;
+  }
+
+  .cropActions {
+    gap: 8px;
+  }
+}

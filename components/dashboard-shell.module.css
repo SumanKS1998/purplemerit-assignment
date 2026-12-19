@@ -1,0 +1,293 @@
+.shell {
+  --dashboard-accent: #592eff;
+
+  display: flex;
+  min-height: 100svh;
+  color: #292832;
+  background: #ffffff;
+  font-family: var(--font-geist), sans-serif;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 266px;
+  flex-direction: column;
+  width: 266px;
+  height: 100svh;
+  padding: 24px 20px;
+  overflow-y: auto;
+  border: 1px solid #c8c9ce;
+  background: #f5f6f8;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  color: #353441;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #1b1a20;
+}
+
+.websiteSection {
+  margin-top: 24px;
+}
+
+.sectionLabel {
+  margin: 0 0 14px;
+  padding-left: 0;
+  color: #73727e;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.websiteButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 55px;
+  padding: 0 11px;
+  border: 1px solid #dedee4;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #353441;
+  cursor: pointer;
+  text-align: left;
+}
+
+.websiteAvatar,
+.accountAvatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #2d2c31;
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.websiteAvatar {
+  width: 32px;
+  height: 32px;
+}
+
+.websiteAddress {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navigation {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.navigationGroup .sectionLabel {
+  margin: 0 10px 9px;
+}
+
+.navigationItems {
+  display: grid;
+  gap: 2px;
+}
+
+.navigationItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #3e3d47;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navigationItem svg {
+  flex: 0 0 auto;
+  color: #54535d;
+}
+
+.activeNavigationItem {
+  border-color: #dedee4;
+  background: #ffffff;
+  color: #353441;
+}
+
+.activeNavigationItem svg {
+  color: var(--dashboard-accent);
+}
+
+.notificationBadge {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #ef454d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.accountButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 63px;
+  margin-top: auto;
+  padding: 9px 10px;
+  border: 1px solid #dedee4;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #353441;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accountAvatar {
+  width: 32px;
+  height: 32px;
+}
+
+.accountDetails {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.accountName,
+.accountContact {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountName {
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.accountContact {
+  color: #85848e;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.accountChevrons {
+  display: grid;
+  flex: 0 0 auto;
+  color: #595861;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 42px 40px 40px;
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    flex-basis: 228px;
+    width: 228px;
+    padding-inline: 16px;
+  }
+
+  .main {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 14px 16px 10px;
+    border: 0;
+    border-bottom: 1px solid #dedee4;
+  }
+
+  .websiteSection,
+  .accountButton {
+    display: none;
+  }
+
+  .navigation {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navigationGroup {
+    flex: 0 0 auto;
+  }
+
+  .navigationGroup .sectionLabel {
+    display: none;
+  }
+
+  .navigationItems {
+    display: flex;
+    gap: 4px;
+  }
+
+  .navigationItem {
+    width: auto;
+    height: 38px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 28px 18px 32px;
+  }
+}
