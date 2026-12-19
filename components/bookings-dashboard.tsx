@@ -25,6 +25,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from "@/components/ui/sheet"
+import {
   demoCallInitialSeconds,
   demoCallLobbySeconds,
   demoCallStateChangedEvent,
@@ -788,30 +794,30 @@ export function BookingsDashboard() {
         </div>
       )}
 
-      <Dialog
+      <Sheet
         open={Boolean(selectedRequest)}
         onOpenChange={(open) => {
           if (!open) setSelectedRequest(null)
         }}
       >
-        <DialogContent
+        <SheetContent
           className={styles.requestPanel}
           overlayClassName={styles.requestPanelOverlay}
           onOpenAutoFocus={(event) => {
             event.preventDefault()
             panelCloseButtonRef.current?.focus({ preventScroll: true })
           }}
-          showCloseButton={false}
+          side="right"
         >
           {selectedRequest && (
             <>
-              <DialogTitle className={styles.visuallyHidden}>
+              <SheetTitle className={styles.visuallyHidden}>
                 {selectedRequest.name} booking details
-              </DialogTitle>
-              <DialogDescription className={styles.visuallyHidden}>
+              </SheetTitle>
+              <SheetDescription className={styles.visuallyHidden}>
                 Details for the {selectedRequest.type.toLowerCase()} call
                 request.
-              </DialogDescription>
+              </SheetDescription>
 
               <header className={styles.panelHeader}>
                 <span className={styles.panelAvatar}>
@@ -916,8 +922,8 @@ export function BookingsDashboard() {
               </footer>
             </>
           )}
-        </DialogContent>
-      </Dialog>
+        </SheetContent>
+      </Sheet>
 
       <Dialog
         open={Boolean(declineRequest)}
