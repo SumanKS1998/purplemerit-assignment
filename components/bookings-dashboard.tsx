@@ -811,95 +811,92 @@ export function BookingsDashboard() {
         >
           {selectedRequest && (
             <>
-              <SheetTitle className={styles.visuallyHidden}>
-                {selectedRequest.name} booking details
-              </SheetTitle>
-              <SheetDescription className={styles.visuallyHidden}>
-                Details for the {selectedRequest.type.toLowerCase()} call
-                request.
-              </SheetDescription>
-
-              <header className={styles.panelHeader}>
-                <span className={styles.panelAvatar}>
-                  {selectedRequest.initials}
-                </span>
-                <div className={styles.panelIdentity}>
-                  <h2>{selectedRequest.name}</h2>
-                  <p>
-                    {selectedRequest.handle} · {selectedRequest.since}
-                  </p>
-                  <div className={styles.panelBadges}>
-                    <span className={styles.panelTag}>
-                      {selectedRequest.note}
-                    </span>
-                    <span className={styles.panelDeadline}>
-                      <Clock3 size={10} aria-hidden="true" />
-                      {selectedRequest.responseIn}
-                    </span>
+              <div className={styles.panelBody}>
+                <header className={styles.panelHeader}>
+                  <span className={styles.panelAvatar}>
+                    {selectedRequest.initials}
+                  </span>
+                  <div className={styles.panelIdentity}>
+                    <SheetTitle className={styles.panelName}>
+                      {selectedRequest.name}
+                    </SheetTitle>
+                    <SheetDescription className={styles.panelSubtitle}>
+                      {selectedRequest.handle} · {selectedRequest.since}
+                    </SheetDescription>
+                    <div className={styles.panelBadges}>
+                      <span className={styles.panelTag}>
+                        {selectedRequest.note}
+                      </span>
+                      <span className={styles.panelDeadline}>
+                        <Clock3 size={10} aria-hidden="true" />
+                        {selectedRequest.responseIn}
+                      </span>
+                    </div>
                   </div>
+                  <button
+                    aria-label="Close booking details"
+                    className={styles.panelCloseButton}
+                    onClick={() => setSelectedRequest(null)}
+                    ref={panelCloseButtonRef}
+                    type="button"
+                  >
+                    <X size={17} aria-hidden="true" />
+                  </button>
+                </header>
+
+                <div className={styles.panelDivider} />
+
+                <div className={styles.panelDetails}>
+                  <article className={styles.panelDetailRow}>
+                    <span className={styles.panelDetailIcon}>
+                      {selectedRequest.type === "Video" ? (
+                        <Video size={15} aria-hidden="true" />
+                      ) : (
+                        <Mic size={15} aria-hidden="true" />
+                      )}
+                    </span>
+                    <div className={styles.panelDetailCopy}>
+                      <span>Call</span>
+                      <strong>
+                        {selectedRequest.type} call · {selectedRequest.duration}
+                      </strong>
+                    </div>
+                  </article>
+
+                  <article className={styles.panelDetailRow}>
+                    <span className={styles.panelDetailIcon}>
+                      <CalendarDays size={15} aria-hidden="true" />
+                    </span>
+                    <div className={styles.panelDetailCopy}>
+                      <span>When</span>
+                      <strong>{selectedRequest.date} IST</strong>
+                      {selectedRequest.otherRequestCount > 0 && (
+                        <small>
+                          {selectedRequest.otherRequestCount} other request for
+                          this time — the first one you accept gets the slot
+                        </small>
+                      )}
+                    </div>
+                  </article>
+
+                  <article className={styles.panelDetailRow}>
+                    <span className={styles.panelDetailIcon}>
+                      <CreditCard size={15} aria-hidden="true" />
+                    </span>
+                    <div className={styles.panelDetailCopy}>
+                      <span>Payment</span>
+                      <strong>{selectedRequest.paymentStatus}</strong>
+                      <small>{selectedRequest.paymentDetails}</small>
+                    </div>
+                  </article>
                 </div>
-                <button
-                  aria-label="Close booking details"
-                  className={styles.panelCloseButton}
-                  onClick={() => setSelectedRequest(null)}
-                  ref={panelCloseButtonRef}
-                  type="button"
-                >
-                  <X size={17} aria-hidden="true" />
-                </button>
-              </header>
 
-              <div className={styles.panelDivider} />
+                <blockquote className={styles.panelMessage}>
+                  <strong>Message from {selectedRequest.name}</strong>
+                  <p>“{selectedRequest.message}”</p>
+                </blockquote>
 
-              <div className={styles.panelDetails}>
-                <article className={styles.panelDetailRow}>
-                  <span className={styles.panelDetailIcon}>
-                    {selectedRequest.type === "Video" ? (
-                      <Video size={15} aria-hidden="true" />
-                    ) : (
-                      <Mic size={15} aria-hidden="true" />
-                    )}
-                  </span>
-                  <div className={styles.panelDetailCopy}>
-                    <span>Call</span>
-                    <strong>
-                      {selectedRequest.type} call · {selectedRequest.duration}
-                    </strong>
-                  </div>
-                </article>
-
-                <article className={styles.panelDetailRow}>
-                  <span className={styles.panelDetailIcon}>
-                    <CalendarDays size={15} aria-hidden="true" />
-                  </span>
-                  <div className={styles.panelDetailCopy}>
-                    <span>When</span>
-                    <strong>{selectedRequest.date} IST</strong>
-                    {selectedRequest.otherRequestCount > 0 && (
-                      <small>
-                        {selectedRequest.otherRequestCount} other request for
-                        this time — the first one you accept gets the slot
-                      </small>
-                    )}
-                  </div>
-                </article>
-
-                <article className={styles.panelDetailRow}>
-                  <span className={styles.panelDetailIcon}>
-                    <CreditCard size={15} aria-hidden="true" />
-                  </span>
-                  <div className={styles.panelDetailCopy}>
-                    <span>Payment</span>
-                    <strong>{selectedRequest.paymentStatus}</strong>
-                    <small>{selectedRequest.paymentDetails}</small>
-                  </div>
-                </article>
               </div>
-
-              <blockquote className={styles.panelMessage}>
-                <strong>Message from {selectedRequest.name}</strong>
-                <p>“{selectedRequest.message}”</p>
-              </blockquote>
 
               <footer className={styles.panelFooter}>
                 <button
