@@ -389,27 +389,7 @@
   color: #21a05a;
 }
 
-.recentResponses {
-  display: grid;
-  gap: 1px;
-  margin-top: 8px;
-  padding: 7px 11px;
-  border-radius: 9px;
-  background: #f8f7f9;
-}
-
-.responseStatusRow {
-  display: flex;
-  min-height: 25px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: #55535e;
-  font-size: 10px;
-}
-
-.confirmedBadge,
-.declinedBadge {
+.confirmedBadge {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -418,10 +398,6 @@
   font-size: 9px;
   line-height: 13px;
   white-space: nowrap;
-}
-
-.declinedBadge {
-  color: #777580;
 }
 
 .upcomingHeading {
@@ -818,8 +794,9 @@
 .toast {
   position: fixed;
   z-index: 20;
-  right: 28px;
   bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   max-width: min(420px, calc(100vw - 32px));
   align-items: center;
@@ -852,6 +829,121 @@
   background: rgb(255 255 255 / 16%);
 }
 
+.toast > .undoButton {
+  width: auto;
+  min-width: 32px;
+  padding: 0 2px;
+  border-radius: 0;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.toast > .undoButton:hover {
+  background: transparent;
+}
+
+.cancelAllSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.cancelAllButton {
+  min-width: 198px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #e84a50;
+  border-radius: 11px;
+  background: #e84a50;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+
+.cancelAllButton:hover:not(:disabled),
+.confirmCancelAllButton:hover {
+  border-color: #ca3c40;
+  background: #ca3c40;
+}
+
+.cancelAllButton:disabled {
+  border-color: #e5e3e9;
+  background: #eeedf0;
+  color: #9997a0;
+  cursor: default;
+}
+
+.cancelAllOverlay {
+  background: rgb(35 35 42 / 42%);
+}
+
+.cancelAllDialog[data-slot="dialog-content"] {
+  display: flex;
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 25px;
+  border: 1px solid #e6e4eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 55px rgb(17 16 21 / 20%);
+}
+
+.cancelAllHeader {
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.cancelAllTitle {
+  color: #292832;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 24px;
+}
+
+.cancelAllDescription {
+  color: #696772;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cancelAllActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.keepCallsButton,
+.confirmCancelAllButton {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid #dedce4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #292832;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.keepCallsButton:hover {
+  background: #f7f6f8;
+}
+
+.confirmCancelAllButton {
+  border-color: #e84a50;
+  background: #e84a50;
+  color: #ffffff;
+}
+
 .requestPanelOverlay {
   background: rgb(35 35 42 / 24%);
 }
@@ -871,6 +963,7 @@
   gap: 0;
   overflow-y: auto;
   padding: 28px 28px 24px;
+  translate: none;
   transform: none;
   border: 0;
   border-radius: 16px 0 0 16px;
@@ -878,8 +971,37 @@
   box-shadow: -14px 0 38px rgb(26 25 30 / 12%);
 }
 
+.requestPanel[data-slot="dialog-content"][data-state="open"] {
+  animation: requestPanelEnter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.requestPanel[data-slot="dialog-content"][data-state="closed"] {
+  animation: requestPanelExit 140ms ease-in both;
+}
+
+@keyframes requestPanelEnter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes requestPanelExit {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
 .panelHeader {
   display: flex;
+  flex-shrink: 0;
   align-items: flex-start;
   gap: 14px;
   padding-right: 20px;
@@ -980,6 +1102,7 @@
 
 .panelDetails {
   display: grid;
+  flex-shrink: 0;
   gap: 15px;
 }
 
@@ -1027,6 +1150,7 @@
 }
 
 .panelMessage {
+  flex-shrink: 0;
   margin: 20px 0 0;
   padding: 14px 16px;
   border-radius: 12px;
@@ -1049,6 +1173,7 @@
 
 .panelFooter {
   display: flex;
+  flex: 0 0 auto;
   justify-content: flex-end;
   gap: 10px;
   margin-top: auto;
@@ -1096,6 +1221,253 @@
   white-space: nowrap;
   clip-path: inset(50%);
   border: 0;
+}
+
+.declineOverlay {
+  background: rgb(35 35 42 / 42%);
+}
+
+.declineDialog[data-slot="dialog-content"] {
+  display: flex;
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100svh - 32px);
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  padding: 25px 28px 24px;
+  border: 1px solid #e6e4eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 55px rgb(17 16 21 / 20%);
+}
+
+.declineCloseButton {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #777580;
+  cursor: pointer;
+}
+
+.declineCloseButton:hover {
+  background: #f3f2f5;
+}
+
+.declineHeader {
+  gap: 4px;
+  margin-bottom: 18px;
+  padding-right: 30px;
+}
+
+.declineTitle {
+  color: #292832;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+
+.declineSubtitle {
+  color: #65636e;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.reasonFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reasonFieldset legend,
+.messageLabel {
+  margin-bottom: 8px;
+  color: #373540;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.reasonOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reasonOption {
+  min-height: 33px;
+  padding: 0 12px;
+  border: 1px solid #dedce4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #383641;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.reasonOption:hover:not(.selectedReasonOption) {
+  background: #f7f6f8;
+}
+
+.selectedReasonOption {
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.messageLabel {
+  display: block;
+  margin: 18px 0 3px;
+}
+
+.messageLabel span {
+  color: #8b8994;
+  font-weight: 400;
+}
+
+.messageHelper {
+  margin: 0 0 6px;
+  color: #777580;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.messageInputWrap {
+  position: relative;
+}
+
+.messageInputWrap textarea {
+  display: block;
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 11px 14px 27px;
+  border: 1px solid #28272f;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #292832;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  outline: none;
+}
+
+.messageInputWrap textarea:focus-visible {
+  box-shadow: 0 0 0 2px rgb(89 46 255 / 18%);
+}
+
+.messageInputWrap textarea::placeholder {
+  color: #a19faa;
+}
+
+.messageInputWrap > span {
+  position: absolute;
+  right: 13px;
+  bottom: 9px;
+  color: #8a8893;
+  font-size: 10px;
+  line-height: 13px;
+  pointer-events: none;
+}
+
+.sendLinkOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.sendLinkOption input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #19181e;
+}
+
+.sendLinkOption > span {
+  display: grid;
+  gap: 2px;
+}
+
+.sendLinkOption strong {
+  color: #34323d;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 15px;
+}
+
+.sendLinkOption small {
+  color: #777580;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.refundNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f2f3f6;
+  color: #55535e;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.refundNotice svg {
+  flex: 0 0 auto;
+  color: #5b5964;
+}
+
+.declineActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.cancelDeclineButton,
+.confirmDeclineButton {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid #dedce4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #292832;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cancelDeclineButton:hover {
+  background: #f7f6f8;
+}
+
+.confirmDeclineButton {
+  border-color: #df4a4d;
+  background: #df4a4d;
+  color: #ffffff;
+}
+
+.confirmDeclineButton:hover {
+  border-color: #ca3c40;
+  background: #ca3c40;
 }
 
 .callOverlay {
@@ -1270,6 +1642,9 @@
 }
 
 .manageButton:focus-visible,
+.cancelAllButton:focus-visible,
+.keepCallsButton:focus-visible,
+.confirmCancelAllButton:focus-visible,
 .bookingTab:focus-visible,
 .viewDetailsButton:focus-visible,
 .panelCloseButton:focus-visible,
@@ -1287,7 +1662,13 @@
 .toast button:focus-visible,
 .closeDialogButton:focus-visible,
 .cancelLobbyButton:focus-visible,
-.enterLobbyButton:focus-visible {
+.enterLobbyButton:focus-visible,
+.declineCloseButton:focus-visible,
+.reasonOption:focus-visible,
+.sendLinkOption input:focus-visible,
+.cancelDeclineButton:focus-visible,
+.confirmDeclineButton:focus-visible,
+.undoButton:focus-visible {
   outline: 2px solid #6f52ff;
   outline-offset: 2px;
 }
@@ -1394,9 +1775,21 @@
   .callDialog[data-slot="dialog-content"] {
     padding: 25px 18px 18px;
   }
+
+  .cancelAllDialog[data-slot="dialog-content"] {
+    padding: 22px 18px 18px;
+  }
+
+  .declineDialog[data-slot="dialog-content"] {
+    padding: 23px 18px 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .requestPanel[data-slot="dialog-content"] {
+    animation: none;
+  }
+
   .manageButton,
   .declineButton,
   .acceptButton,

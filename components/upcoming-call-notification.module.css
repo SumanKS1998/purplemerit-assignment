@@ -1,0 +1,250 @@
+.notification {
+  position: fixed;
+  z-index: 40;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  width: min(360px, calc(100vw - 32px));
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 12px 10px;
+  padding: 14px 15px;
+  border: 1px solid #dedee4;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgb(28 27 32 / 16%);
+  color: #353441;
+}
+
+.creatorAvatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f6f8;
+  color: #353441;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notificationCopy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding-top: 1px;
+}
+
+.eyebrow {
+  color: #686772;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 13px;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.liveEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e2484a;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2484a;
+}
+
+.notificationCopy strong {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 17px;
+}
+
+.callDetails {
+  color: #686772;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.dismissButton,
+.lobbyCloseButton {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #85848e;
+  cursor: pointer;
+}
+
+.dismissButton:hover,
+.lobbyCloseButton:hover {
+  background: #f5f6f8;
+  color: #353441;
+}
+
+.actions {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.snoozeButton,
+.openLobbyButton,
+.joinNowButton,
+.joinCallButton {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 36px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid #dedee4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #292832;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.snoozeButton:hover {
+  background: #f7f6f8;
+}
+
+.openLobbyButton,
+.joinCallButton {
+  border-color: #19181e;
+  background: #19181e;
+  color: #ffffff;
+}
+
+.openLobbyButton:hover,
+.joinCallButton:hover {
+  background: #353441;
+}
+
+.joinNowButton {
+  border-color: #e2484a;
+  background: #e2484a;
+  color: #ffffff;
+}
+
+.joinNowButton:hover {
+  border-color: #d53d40;
+  background: #d53d40;
+}
+
+.notification button:focus-visible,
+.lobbyDialog button:focus-visible {
+  outline: 2px solid #592eff;
+  outline-offset: 2px;
+}
+
+.lobbyOverlay {
+  background: rgb(25 24 30 / 34%);
+  backdrop-filter: blur(3px);
+}
+
+.lobbyDialog[data-slot="dialog-content"] {
+  max-width: 420px;
+  gap: 20px;
+  padding: 30px 28px 24px;
+  border: 1px solid #dedee4;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgb(28 27 32 / 18%);
+}
+
+.lobbyCloseButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.lobbyHeader {
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.lobbyIcon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: #f5f6f8;
+  color: #353441;
+}
+
+.lobbyTitle {
+  color: #353441;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.lobbyDescription {
+  color: #686772;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.lobbyStatus {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: #f5f6f8;
+  color: #565560;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.lobbyStatus svg {
+  flex: 0 0 auto;
+  color: #777681;
+}
+
+.joinCallButton {
+  width: 100%;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .notification {
+    top: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .snoozeButton,
+  .openLobbyButton {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  .lobbyDialog[data-slot="dialog-content"] {
+    padding: 28px 18px 18px;
+  }
+}

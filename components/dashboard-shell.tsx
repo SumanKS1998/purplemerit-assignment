@@ -20,6 +20,7 @@ import {
 
 import { creatorFontFamilies } from "@/lib/creator-theme"
 import { useOnboardingStore } from "@/stores/onboarding-store"
+import { UpcomingCallNotification } from "@/components/upcoming-call-notification"
 import styles from "./dashboard-shell.module.css"
 
 type NavigationItem = {
@@ -176,6 +177,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       </aside>
 
       <main className={styles.main}>{children}</main>
+      <UpcomingCallNotification />
     </div>
   )
 }
