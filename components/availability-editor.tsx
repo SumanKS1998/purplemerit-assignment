@@ -70,6 +70,9 @@ type BookingRules = {
   notice: string
   horizon: string
 }
+const availabilityStorageKey = "creators-booking-availability"
+const availabilitySavedNoticeKey = "creators-availability-saved-notice"
+
 type AvailabilitySnapshot = {
   weeklyHours: WeeklyDay[]
   timezone: string
@@ -378,7 +381,6 @@ export default function AvailabilityEditor() {
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">(
     "idle"
   )
-  const [showSavedToast, setShowSavedToast] = useState(false)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
   const [leaveDialogOpen, setLeaveDialogOpen] = useState(false)
   const [pendingDestination, setPendingDestination] = useState<string | null>(
@@ -386,7 +388,6 @@ export default function AvailabilityEditor() {
   )
   const [pendingTab, setPendingTab] = useState<AvailabilityTab | null>(null)
   const saveTimeout = useRef<number | null>(null)
-  const toastTimeout = useRef<number | null>(null)
   const savedAvailability = useRef<AvailabilitySnapshot | null>(null)
   if (savedAvailability.current === null) {
     savedAvailability.current = initialAvailabilitySnapshot()
@@ -423,13 +424,36 @@ export default function AvailabilityEditor() {
         )
       : []
 
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(availabilityStorageKey)
+      if (!stored) return
+      const saved = JSON.parse(stored) as AvailabilitySnapshot
+      if (
+        !Array.isArray(saved.weeklyHours) ||
+        !Array.isArray(saved.unavailableDays) ||
+        !saved.rules ||
+        !saved.timezone
+      )
+        return
+      const snapshot = {
+        ...saved,
+        unavailableDays: copyUnavailableDays(saved.unavailableDays),
+      }
+      savedAvailability.current = snapshot
+      setWeeklyHours(copyWeeklyHours(snapshot.weeklyHours))
+      setTimezone(snapshot.timezone)
+      setRules({ ...snapshot.rules })
+      setUnavailableDays(copyUnavailableDays(snapshot.unavailableDays))
+    } catch {
+      // Keep the initial settings if stored data is unavailable.
+    }
+  }, [])
+
   useEffect(
     () => () => {
       if (saveTimeout.current !== null) {
         window.clearTimeout(saveTimeout.current)
-      }
-      if (toastTimeout.current !== null) {
-        window.clearTimeout(toastTimeout.current)
       }
     },
     []
@@ -496,11 +520,6 @@ export default function AvailabilityEditor() {
       window.clearTimeout(saveTimeout.current)
       saveTimeout.current = null
     }
-    if (toastTimeout.current !== null) {
-      window.clearTimeout(toastTimeout.current)
-      toastTimeout.current = null
-    }
-    setShowSavedToast(false)
     setSaveStatus("idle")
     setHasUnsavedChanges(true)
   }
@@ -517,10 +536,13 @@ export default function AvailabilityEditor() {
       window.clearTimeout(saveTimeout.current)
     }
 
-    setShowSavedToast(false)
     setSaveStatus("saving")
     saveTimeout.current = window.setTimeout(() => {
       savedAvailability.current = snapshot
+      window.localStorage.setItem(
+        availabilityStorageKey,
+        JSON.stringify(snapshot)
+      )
       window.localStorage.setItem("creators-booking-setup-complete", "true")
       window.dispatchEvent(new Event("creators-booking-setup-complete"))
       setSaveStatus("saved")
@@ -535,11 +557,8 @@ export default function AvailabilityEditor() {
         return
       }
 
-      setShowSavedToast(true)
-      toastTimeout.current = window.setTimeout(() => {
-        setShowSavedToast(false)
-        toastTimeout.current = null
-      }, 3500)
+      window.sessionStorage.setItem(availabilitySavedNoticeKey, "true")
+      router.push("/dashboard/bookings")
     }, 900)
   }
 
@@ -567,10 +586,6 @@ export default function AvailabilityEditor() {
       window.clearTimeout(saveTimeout.current)
       saveTimeout.current = null
     }
-    if (toastTimeout.current !== null) {
-      window.clearTimeout(toastTimeout.current)
-      toastTimeout.current = null
-    }
     setLeaveDialogOpen(false)
     setPendingDestination(null)
     setPendingTab(null)
@@ -583,7 +598,6 @@ export default function AvailabilityEditor() {
       setRules({ ...saved.rules })
       setUnavailableDays(copyUnavailableDays(saved.unavailableDays))
       setSaveStatus("saved")
-      setShowSavedToast(false)
       setHasUnsavedChanges(false)
       setActiveTab(tab)
       return
@@ -1256,13 +1270,6 @@ export default function AvailabilityEditor() {
           Open
         </a>
       </div>
-
-      {showSavedToast && (
-        <div className={styles.savedToast} role="status" aria-live="polite">
-          <Check size={15} aria-hidden="true" />
-          <span>Availability saved · Your booked calls stay as they are</span>
-        </div>
-      )}
 
       <Dialog open={unavailableOpen} onOpenChange={setUnavailableOpen}>
         <DialogContent

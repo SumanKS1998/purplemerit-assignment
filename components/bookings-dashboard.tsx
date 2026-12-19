@@ -481,6 +481,14 @@ export function BookingsDashboard() {
   ])
 
   useEffect(() => {
+    const key = "creators-availability-saved-notice"
+    if (window.sessionStorage.getItem(key) === "true") {
+      window.sessionStorage.removeItem(key)
+      setNotice("Availability saved · Your booked calls stay as they are")
+    }
+  }, [])
+
+  useEffect(() => {
     if (!notice) return
     const timer = window.setTimeout(() => {
       setNotice("")
