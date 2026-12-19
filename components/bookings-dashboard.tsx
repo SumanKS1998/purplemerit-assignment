@@ -1,18 +1,24 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Link from "next/link"
 import {
   ArrowDownRight,
+  ArrowUpRight,
+  AudioLines,
   CalendarDays,
+  CalendarCheck,
   Check,
   ChevronRight,
   CircleCheck,
   CreditCard,
   Clock3,
   Ellipsis,
+  Handshake,
   Mic,
   Sparkles,
+  Radio,
+  TrendingUp,
   Video,
   X,
 } from "lucide-react"
@@ -252,7 +258,143 @@ function timeSinceCallStarted(seconds: number) {
   return `${minutes} min ago`
 }
 
+const bookingSetupKey = "creators-booking-setup-complete"
+
+function subscribeToBookingSetup(onChange: () => void) {
+  window.addEventListener("storage", onChange)
+  window.addEventListener(bookingSetupKey, onChange)
+  return () => {
+    window.removeEventListener("storage", onChange)
+    window.removeEventListener(bookingSetupKey, onChange)
+  }
+}
+
+function getBookingSetup() {
+  return window.localStorage.getItem(bookingSetupKey) === "true"
+}
+
+function getServerBookingSetup() {
+  return false
+}
+
+function BookingIntro() {
+  return (
+    <>
+      <header className={styles.introHeader}>
+        <h1>Bookings</h1>
+        <p>Get booked for 1:1 calls by fans and brands.</p>
+      </header>
+      <section className={styles.introHero}>
+        <div className={styles.introCopy}>
+          <p className={styles.introEyebrow}>Bookings · 1:1 calls</p>
+          <h2>
+            Get paid for your time,
+            <br />
+            and let brands come to you
+          </h2>
+          <p className={styles.introDescription}>
+            Fans book paid video or voice calls with you. Brands book calls to
+            talk collabs. You set the hours and prices — and approve every
+            request.
+          </p>
+          <Link
+            className={styles.introAction}
+            href="/dashboard/bookings/availability"
+          >
+            Set up bookings <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <p className={styles.introHint}>
+            Takes about 3 minutes. Nothing goes live until you share your link.
+          </p>
+        </div>
+        <div className={styles.introIllustration} aria-hidden="true">
+          <div className={styles.heroRequest}>
+            <div className={styles.heroRequestTop}>
+              <span className={styles.heroInitial}>P</span>
+              <div>
+                <strong>Priya Sharma</strong>
+                <small>Video · 30 min · Thu 4:00 PM</small>
+              </div>
+              <b>₹1,500</b>
+            </div>
+            <div className={styles.heroRequestActions}>
+              <span>Decline</span>
+              <span>Accept</span>
+            </div>
+          </div>
+          <span className={styles.heroPill}>
+            <Handshake size={12} aria-hidden="true" /> Nike wants a collab call
+          </span>
+        </div>
+      </section>
+      <section className={styles.introSteps}>
+        <header>
+          <span>Get started · 2 steps</span>
+          <span>━ ━ &nbsp;0 of 2 done</span>
+        </header>
+        <div className={styles.introStepGrid}>
+          <article>
+            <span>1</span>
+            <h2>Set your hours &amp; prices</h2>
+            <p>
+              Pick when people can book you and what each call costs — all on
+              one page.
+            </p>
+            <Link href="/dashboard/bookings/availability">
+              <CalendarCheck size={14} aria-hidden="true" /> Set hours &amp;
+              prices
+            </Link>
+          </article>
+          <article>
+            <span>2</span>
+            <h2>
+              Let AI take brand calls <small>Optional</small>
+            </h2>
+            <p>
+              Your AI agent talks in your voice, finds out budget and timeline,
+              and sends you a summary.
+            </p>
+          </article>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function BookingMetrics() {
+  const metrics = [
+    { label: "Total live streams", icon: Radio },
+    { label: "Total video calls", icon: Video },
+    { label: "Total audio calls", icon: AudioLines },
+    { label: "Total bookings", icon: CalendarCheck },
+  ]
+  return (
+    <section className={styles.metrics} aria-label="Booking statistics">
+      {metrics.map(({ label, icon: Icon }) => (
+        <article className={styles.metricCard} key={label}>
+          <div className={styles.metricTop}>
+            <Icon size={16} aria-hidden="true" />
+            <div>
+              <span>{label}</span>
+              <strong>1,000</strong>
+            </div>
+          </div>
+          <p>
+            <TrendingUp size={15} aria-hidden="true" /> <b>+12</b> from last
+            week
+          </p>
+        </article>
+      ))}
+    </section>
+  )
+}
+
 export function BookingsDashboard() {
+  const setupComplete = useSyncExternalStore(
+    subscribeToBookingSetup,
+    getBookingSetup,
+    getServerBookingSetup
+  )
   const [requests, setRequests] = useState(initialRequests)
   const [upcoming, setUpcoming] = useState(initialUpcoming)
   const [activeBookingType, setActiveBookingType] = useState<"Brands" | "Fans">(
@@ -513,6 +655,14 @@ export function BookingsDashboard() {
     )
   }
 
+  if (!setupComplete) {
+    return (
+      <div className={styles.pageContent}>
+        <BookingIntro />
+      </div>
+    )
+  }
+
   return (
     <div className={styles.pageContent}>
       <header className={styles.pageHeader}>
@@ -532,6 +682,7 @@ export function BookingsDashboard() {
         </Link>
       </header>
 
+      <BookingMetrics />
       <div
         className={styles.bookingTabs}
         role="group"
@@ -895,7 +1046,6 @@ export function BookingsDashboard() {
                   <strong>Message from {selectedRequest.name}</strong>
                   <p>“{selectedRequest.message}”</p>
                 </blockquote>
-
               </div>
 
               <footer className={styles.panelFooter}>

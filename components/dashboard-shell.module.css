@@ -4,7 +4,7 @@
   display: flex;
   min-height: 100svh;
   color: #292832;
-  background: #ffffff;
+  background: #fafafa;
   font-family: var(--font-geist), sans-serif;
 }
 
@@ -19,7 +19,7 @@
   padding: 24px 20px;
   overflow-y: auto;
   border: 1px solid #c8c9ce;
-  background: #f5f6f8;
+  background: #eff0f3;
 }
 
 .brand {
@@ -147,7 +147,7 @@
 }
 
 .activeNavigationItem svg {
-  color: var(--dashboard-accent);
+  color: #54535d;
 }
 
 .notificationBadge {

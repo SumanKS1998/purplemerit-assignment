@@ -13,7 +13,7 @@
   gap: 8px;
   margin: -12px 0 22px;
   color: #5f5e69;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   text-decoration: none;
 }
@@ -42,7 +42,7 @@
 .pageHeader p {
   margin: 4px 0 0;
   color: #686773;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 19px;
 }
 
@@ -71,7 +71,7 @@
   color: #55535d;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -105,7 +105,7 @@
 .pricingPlaceholder p {
   margin: 7px 0 0;
   color: #696873;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 19px;
 }
 
@@ -139,7 +139,7 @@
   color: #2d2c33;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 18px;
   outline: none;
   white-space: nowrap;
@@ -171,7 +171,7 @@
 
 .timezoneSelect {
   width: 137px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .saveAvailability {
@@ -187,7 +187,7 @@
   color: #ffffff;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -235,7 +235,7 @@
 .sideCard h2 {
   margin: 0;
   color: #232229;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
   line-height: 20px;
 }
@@ -244,7 +244,7 @@
 .sideCard > p {
   margin: 5px 0 0;
   color: #696873;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 18px;
 }
 
@@ -292,7 +292,7 @@
 
 .dayName {
   color: #292832;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 18px;
 }
@@ -324,7 +324,7 @@
   color: #232229;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 16px;
   white-space: nowrap;
 }
@@ -357,7 +357,7 @@
   border: 1px solid #d7d4ce;
   border-radius: 8px;
   background: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .timeSelect:focus-visible {
@@ -366,7 +366,7 @@
 }
 
 .intervalDash {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .confirmInterval,
@@ -413,7 +413,7 @@
   color: #85838e;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .copyTrigger:hover,
@@ -432,7 +432,7 @@
   grid-column: 3 / 5;
   margin: -2px 0 4px;
   color: #b42318;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 15px;
 }
 
@@ -454,7 +454,7 @@
 
 .notice p {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 17px;
 }
 
@@ -471,7 +471,7 @@
 .sideCard > p {
   margin-top: 10px;
   margin-bottom: 12px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
 }
 
@@ -517,7 +517,7 @@
 .unavailableDetails strong {
   overflow: hidden;
   color: #25242b;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -525,7 +525,7 @@
 
 .unavailableDetails span {
   color: #73717c;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 14px;
 }
 
@@ -552,7 +552,7 @@
   color: #292832;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -570,7 +570,7 @@
   gap: 10px;
   margin-top: 10px;
   color: #35333e;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ruleSelect {
@@ -580,7 +580,7 @@
   padding: 0 9px;
   border-radius: 9px;
   background: #f3f2f0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ruleRow:last-of-type .ruleSelect {
@@ -595,7 +595,7 @@
   color: #484650;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -627,7 +627,7 @@
   border-radius: 7px;
   color: #35333e;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 16px;
   outline: none;
   user-select: none;
@@ -663,7 +663,7 @@
 
 .copyPopover > strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 18px;
 }
@@ -671,7 +671,7 @@
 .copySummary {
   margin: 6px 0 9px;
   color: #6f6d78;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
 }
 
@@ -701,7 +701,7 @@
   color: #35333e;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
 }
 
@@ -767,7 +767,7 @@
   border-radius: 9px;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }

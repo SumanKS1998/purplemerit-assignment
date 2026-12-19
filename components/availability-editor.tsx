@@ -107,7 +107,7 @@ const initialWeeklyHours: WeeklyDay[] = [
   {
     name: "Wednesday",
     enabled: true,
-    intervals: [{ id: "wednesday-1", start: "10:00 AM", end: "6:00 PM" }],
+    intervals: [{ id: "wednesday-1", start: "10:00 AM", end: "2:00 PM" }],
   },
   {
     name: "Thursday",
@@ -521,6 +521,8 @@ export default function AvailabilityEditor() {
     setSaveStatus("saving")
     saveTimeout.current = window.setTimeout(() => {
       savedAvailability.current = snapshot
+      window.localStorage.setItem("creators-booking-setup-complete", "true")
+      window.dispatchEvent(new Event("creators-booking-setup-complete"))
       setSaveStatus("saved")
       setHasUnsavedChanges(false)
       saveTimeout.current = null
