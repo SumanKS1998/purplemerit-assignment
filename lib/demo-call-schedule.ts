@@ -1,9 +1,9 @@
-const callStartStorageKey = "purple-merit-demo-call-start"
+const callStartStorageKey = "purple-merit-demo-call-start-v2"
 const callCancelledStorageKey = "purple-merit-demo-call-cancelled"
 const callJoinedStorageKey = "purple-merit-demo-call-joined"
 export const demoCallStateChangedEvent = "purple-merit-demo-call-state-changed"
 
-export const demoCallInitialSeconds = 2 * 60 * 60 + 15 * 60
+export const demoCallInitialSeconds = 30 * 60
 export const demoCallReminderSeconds = 30 * 60
 export const demoCallLobbySeconds = 10 * 60
 

@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   BarChart3,
   BookOpen,
@@ -27,31 +28,34 @@ type NavigationItem = {
   label: string
   icon: LucideIcon
   href?: string
-  active?: boolean
   badge?: string
 }
 
 const overviewItems: NavigationItem[] = [
-  { label: "Home", icon: House },
+  { label: "Home", icon: House, href: "/dashboard" },
   {
     label: "Bookings",
     icon: CalendarDays,
     href: "/dashboard/bookings",
-    active: true,
   },
-  { label: "Messages", icon: MessageCircle },
-  { label: "Analytics", icon: BarChart3 },
+  { label: "Messages", icon: MessageCircle, href: "/dashboard/messages" },
+  { label: "Analytics", icon: BarChart3, href: "/dashboard/analytics" },
 ]
 
 const mainItems: NavigationItem[] = [
-  { label: "Brands & Work", icon: Handshake, badge: "3" },
-  { label: "DM Automation", icon: Zap },
-  { label: "Scheduling Posts", icon: ImageIcon },
+  {
+    label: "Brands & Work",
+    icon: Handshake,
+    href: "/dashboard/brands",
+    badge: "3",
+  },
+  { label: "DM Automation", icon: Zap, href: "/dashboard/dm-automation" },
+  { label: "Scheduling Posts", icon: ImageIcon, href: "/dashboard/scheduling" },
 ]
 
 const moreItems: NavigationItem[] = [
-  { label: "Wallet & Earnings", icon: Wallet },
-  { label: "Learn & Earn", icon: BookOpen },
+  { label: "Wallet & Earnings", icon: Wallet, href: "/dashboard/wallet" },
+  { label: "Learn & Earn", icon: BookOpen, href: "/dashboard/learn" },
 ]
 
 function NavigationGroup({
@@ -61,11 +65,18 @@ function NavigationGroup({
   title: string
   items: NavigationItem[]
 }) {
+  const pathname = usePathname()
   return (
     <section className={styles.navigationGroup}>
       <p className={styles.sectionLabel}>{title}</p>
       <div className={styles.navigationItems}>
-        {items.map(({ label, icon: Icon, href, active, badge }) => {
+        {items.map(({ label, icon: Icon, href, badge }) => {
+          const active =
+            href === "/dashboard"
+              ? pathname === href
+              : Boolean(
+                  href && (pathname === href || pathname.startsWith(`${href}/`))
+                )
           const className = `${styles.navigationItem} ${active ? styles.activeNavigationItem : ""}`
 
           return href ? (
